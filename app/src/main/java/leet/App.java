@@ -9,8 +9,9 @@ public class App {
     }
 
     public static void main(String[] args) {
-        GoodArray arr = new GoodArray();
-        int[] nums = { 1, 2, 3, 4, 5, 6 };
-        arr.maximumSubarraySum(nums, 3);
+        FlippingGame flipGame = new FlippingGame();
+        int fronts[] = { 1, 2, 4, 4, 7 };
+        int backs[] = { 1, 3, 4, 1, 3 };
+        System.out.println(flipGame.findSmallestGoodNumber(fronts, backs));
     }
 }
