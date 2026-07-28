@@ -10,5 +10,23 @@ Return the maximum non-negative product modulo 109 + 7. If the maximum product i
 package leet;
 
 public class DijkstraMatrix {
+    int MOD = 1_000_000_007;
 
+    public int searchMaximumPathPosIntOnly(int[][] matrix) {
+        int dist[][] = new int[matrix.length][matrix[0].length];
+        for (int i = 0; i < matrix.length; i++) {
+            for (int j = 0; j < matrix[i].length; j++) {
+                if (i == 0 && j == 0) {
+                    dist[i][j] = matrix[i][j];
+                } else if (i == 0) {
+                    dist[i][j] = dist[i][j - 1] * matrix[i][j];
+                } else if (j == 0) {
+                    dist[i][j] = dist[i - 1][j] * matrix[i][j];
+                } else {
+                    dist[i][j] = Math.max(dist[i][j - 1], dist[i - 1][j]) * matrix[i][j];
+                }
+            }
+        }
+        return (dist[matrix.length - 1][matrix[0].length - 1]) % MOD;
+    }
 }
