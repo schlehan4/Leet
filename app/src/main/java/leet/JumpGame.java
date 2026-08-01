@@ -7,7 +7,7 @@ public class JumpGame {
 
     HashMap<Integer, Integer> cache = new HashMap<>();
     HashSet<Integer> visiting = new HashSet<>();
-
+ 
     public int[] maxValue(int[] nums) {
         int[] max = new int[nums.length];
         for (int i = 0; i < nums.length; i++) {
