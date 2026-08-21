@@ -15,4 +15,61 @@ public class LeetEasyWarmup {
         }
         return trib[n];
     }
+
+    public int maximumDifference(int[] nums) {
+        /*
+         * Given a 0-indexed integer array nums of size n, find the maximum difference
+         * between nums[i] and nums[j] (i.e., nums[j] - nums[i]), such that 0 <= i < j <
+         * n and nums[i] < nums[j].
+         * 
+         * Return the maximum difference. If no such i and j exists, return -1.
+         */
+        int maxDiff = -1;
+        int min = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            int currDiff = nums[i] - min;
+            if (currDiff > maxDiff) {
+                maxDiff = currDiff;
+            }
+            if (nums[i] < min) {
+                min = nums[i];
+            }
+        }
+        return maxDiff > 0 ? maxDiff : -1;
+    }
+
+    public int[] resultArray(int[] nums) {
+        /*
+         * You are given a 1-indexed array of distinct integers nums of length n.
+         * 
+         * You need to distribute all the elements of nums between two arrays arr1 and
+         * arr2 using n operations. In the first operation, append nums[1] to arr1. In
+         * the second operation, append nums[2] to arr2. Afterwards, in the ith
+         * operation:
+         * 
+         * If the last element of arr1 is greater than the last element of arr2, append
+         * nums[i] to arr1. Otherwise, append nums[i] to arr2.
+         * 
+         * The array result is formed by concatenating the arrays arr1 and arr2. For
+         * example, if arr1 == [1,2,3] and arr2 == [4,5,6], then result = [1,2,3,4,5,6].
+         * 
+         * Return the array result.
+         */
+        int[] arr1 = new int[nums.length];
+        int[] arr2 = new int[nums.length];
+        int count1 = 0;
+        int count2 = 0;
+        arr1[0] = nums[0];
+        arr2[0] = nums[0];
+        for (int i = 2; i < nums.length; i++) {
+            if (arr1[count1] > arr2[count2]) {
+                count1++;
+                arr1[count1] = nums[i];
+            } else {
+                count2++;
+                arr2[count2] = nums[i];
+            }
+        }
+        return nums;
+    }
 }
