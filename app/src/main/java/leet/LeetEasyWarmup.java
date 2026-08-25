@@ -1,5 +1,8 @@
 package leet;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class LeetEasyWarmup {
     public boolean divisorGame(int n) {
         return (n % 2) == 0 ? true : false;
@@ -55,21 +58,23 @@ public class LeetEasyWarmup {
          * 
          * Return the array result.
          */
-        int[] arr1 = new int[nums.length];
-        int[] arr2 = new int[nums.length];
+        int[] result = new int[nums.length];
+        ArrayList<Integer> arr2 = new ArrayList<Integer>();
         int count1 = 0;
-        int count2 = 0;
-        arr1[0] = nums[0];
-        arr2[0] = nums[0];
+        result[count1] = nums[0];
+        arr2.add(nums[1]);
         for (int i = 2; i < nums.length; i++) {
-            if (arr1[count1] > arr2[count2]) {
+            if (result[count1] > arr2.get(arr2.size() - 1)) {
                 count1++;
-                arr1[count1] = nums[i];
+                result[count1] = nums[i];
             } else {
-                count2++;
-                arr2[count2] = nums[i];
+                arr2.add(nums[i]);
             }
         }
-        return nums;
+
+        for (int i = 0; i < arr2.size(); i++) {
+            result[count1 + i + 1] = arr2.get(i);
+        }
+        return result;
     }
 }
