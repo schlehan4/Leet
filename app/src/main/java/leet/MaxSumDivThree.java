@@ -19,10 +19,8 @@ public class MaxSumDivThree {
                         dp[i][1] = 0;
                         dp[i][2] = 0;
                     } else {
-                        for(int j=0;j<3;j++){
-                            
-                        }
                         dp[i][0] = dp[i - 1][0] + nums[i];
+                        
                         dp[i][1] = dp[i - 1][1] + nums[i];
                         dp[i][2] = dp[i - 1][2] + nums[i];
                     }
