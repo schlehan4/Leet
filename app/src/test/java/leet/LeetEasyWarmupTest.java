@@ -54,4 +54,31 @@ public class LeetEasyWarmupTest {
         int[] results = { 5, 3, 4, 8 };
         assertArrayEquals(results, arrTest.resultArray(nums));
     }
+
+    @Test
+    public void twoSumTest1() {
+        LeetEasyWarmup arrTest = new LeetEasyWarmup();
+        int nums[] = { 2, 7, 11, 15 };
+        int results[] = { 0, 1 };
+        int target = 9;
+        assertArrayEquals(results, arrTest.twoSum(nums, target));
+    }
+
+    @Test
+    public void twoSumTest2() {
+        LeetEasyWarmup arrTest = new LeetEasyWarmup();
+        int nums[] = { 3,2,4 };
+        int results[] = { 1, 2 };
+        int target = 6;
+        assertArrayEquals(results, arrTest.twoSum(nums, target));
+    }
+
+    @Test
+    public void twoSumTest3() {
+        LeetEasyWarmup arrTest = new LeetEasyWarmup();
+        int nums[] = { 3,3 };
+        int results[] = { 0, 1 };
+        int target = 6;
+        assertArrayEquals(results, arrTest.twoSum(nums, target));
+    }
 }
