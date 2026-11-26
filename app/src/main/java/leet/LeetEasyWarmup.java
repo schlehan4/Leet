@@ -1,7 +1,12 @@
 package leet;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Stream;
 
 public class LeetEasyWarmup {
     public boolean divisorGame(int n) {
@@ -93,14 +98,40 @@ public class LeetEasyWarmup {
      * 
      */
     public int[] twoSum(int[] nums, int target) {
-        for (int i = 0; i < nums.length; i++) {
-            for (int j = i + 1; j < nums.length; j++) {
-                if (target - nums[j] == nums[i]) {
-                    return new int[] { i, j };
-                }
+        HashMap<Integer, Integer> map = new HashMap<Integer, Integer>();
+        map.put(nums[0], 0);
+
+        for (int i = 1; i < nums.length; i++) {
+            int key = target - nums[i];
+            if (map.containsKey(key)) {
+                return new int[] { map.get(key), i };
+            } else {
+                map.put(nums[i], i);
             }
         }
         return null;
+    }
+
+    /**
+     * Alice and Bob are playing a game where they take turns removing stones from a
+     * pile, with Alice going first.
+     * 
+     * Alice starts by removing exactly 10 stones on her first turn.
+     * For each subsequent turn, each player removes exactly 1 fewer stone than the
+     * previous opponent.
+     * 
+     * The player who cannot make a move loses the game.
+     * 
+     * Given a positive integer n, return true if Alice wins the game and false
+     * otherwise.
+     * 
+     * @param n number of stones
+     * @return true if alice wins
+     */
+    public boolean canAliceWin(int n) {
+        int missing = 55 - n;  // stones short of playing all ten moves
+        long unplayed = Math.round(Math.sqrt(2 * missing));  // smallest j with 1 + 2 + ... + j >= missing
+        return unplayed % 2 == 1;  // 10 - unplayed moves were played: odd means Alice moved last        
     }
 
 }
