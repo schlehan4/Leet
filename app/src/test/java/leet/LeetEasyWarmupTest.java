@@ -2,6 +2,7 @@ package leet;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -80,5 +81,12 @@ public class LeetEasyWarmupTest {
         int results[] = { 0, 1 };
         int target = 6;
         assertArrayEquals(results, arrTest.twoSum(nums, target));
+    }
+
+    @Test 
+    public void canAliceWin1(){
+        LeetEasyWarmup alice = new LeetEasyWarmup();
+        int n=28;
+        assertTrue(alice.canAliceWin(n));
     }
 }
